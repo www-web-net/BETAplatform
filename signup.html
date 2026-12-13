@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BetMeta | Create Account</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Inter,sans-serif;
+    background:#080b09;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:460px;
+}
+
+.logo{
+    text-align:center;
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+    margin-bottom:25px;
+    color:white;
+    text-decoration:none;
+    display:block;
+}
+
+.logo span{color:#a3f53b}
+
+.card{
+    /* background:#111713; */
+    /* border:1px solid #253329; */
+    border-radius:20px;
+    padding:32px 28px;
+}
+
+.tag{
+    color:#a3f53b;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#929c94;
+    font-size:13px;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.field{margin-bottom:17px}
+
+label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:9px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:1px solid #2b3930;
+    background:#0b100d;
+    border-radius:10px;
+    color:white;
+    font-size:14px;
+    outline:none;
+}
+
+input:focus{border-color:#a3f53b}
+
+.password-wrap{position:relative}
+
+.password-wrap input{padding-right:70px}
+
+.show{
+    position:absolute;
+    right:13px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#a3f53b;
+    background:none;
+    border:0;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.terms{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    font-size:11px;
+    color:#aab2ac;
+    line-height:1.6;
+    margin:20px 0;
+}
+
+.terms input{
+    width:15px;
+    height:15px;
+    accent-color:#a3f53b;
+    flex-shrink:0;
+    margin-top:2px;
+}
+
+.terms a{
+    color:#a3f53b;
+    text-decoration:none;
+}
+
+.submit{
+    width:100%;
+    padding:16px;
+    background:#a3f53b;
+    color:#10170c;
+    border:0;
+    border-radius:10px;
+    font-weight:900;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.submit:hover{background:#b8ff57}
+
+.switch{
+    text-align:center;
+    margin-top:23px;
+    color:#929c94;
+    font-size:12px;
+}
+
+.switch a{
+    color:#a3f53b;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.back{
+    text-align:center;
+    margin-top:22px;
+}
+
+.back a{
+    color:#9da69f;
+    text-decoration:none;
+    font-size:12px;
+}
+
+.message{
+    font-size:12px;
+    color:#a3f53b;
+    text-align:center;
+    margin-top:14px;
+    min-height:16px;
+}
+
+@media(max-width:480px){
+    .card{padding:27px 20px}
+    h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="index.html" class="logo">
+        BET<span>META</span>
+    </a>
+
+    <div class="card">
+
+        <div class="tag">JOIN BETMETA</div>
+
+        <h1>Create your account</h1>
+
+        <p class="subtitle">
+            Set up your account to explore BetMeta pools and sessions.
+        </p>
+
+        <form id="signupForm">
+
+            <div class="field">
+                <label for="fullname">Full Name</label>
+                <input
+                    type="text"
+                    id="fullname"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter your phone number"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <div class="field">
+
+                <label for="password">Create Password</label>
+
+                <div class="password-wrap">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="At least 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show"
+                        onclick="togglePassword('password',this)"
+                    >SHOW</button>
+
+                </div>
+
+            </div>
+
+            <div class="field">
+
+                <label for="confirmPassword">Confirm Password</label>
+
+                <div class="password-wrap">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show"
+                        onclick="togglePassword('confirmPassword',this)"
+                    >SHOW</button>
+
+                </div>
+
+            </div>
+
+            <label class="terms">
+
+                <input type="checkbox" id="agree" required>
+
+                <span>
+                    I agree to the
+                    <a href="#" onclick="alert('Add your terms and conditions page here.');return false;">Terms and Conditions</a>
+                    and
+                    <a href="#" onclick="alert('Add your privacy policy page here.');return false;">Privacy Policy</a>.
+                </span>
+
+            </label>
+
+            <button class="submit" type="submit">
+                CREATE MY BETMETA ACCOUNT →
+            </button>
+
+            <div class="message" id="message"></div>
+
+        </form>
+
+        <div class="switch">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+    <div class="back">
+        <a href="index.html">← Back to homepage</a>
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword(id,button){
+
+    const field = document.getElementById(id);
+
+    if(field.type === "password"){
+        field.type = "text";
+        button.textContent = "HIDE";
+    }else{
+        field.type = "password";
+        button.textContent = "SHOW";
+    }
+
+}
+
+document.getElementById("signupForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("message");
+
+    if(password !== confirmPassword){
+        message.textContent = "Your passwords do not match.";
+        return;
+    }
+
+    if(password.length < 8){
+        message.textContent = "Password must contain at least 8 characters.";
+        return;
+    }
+
+    message.textContent =
+    "Frontend demo only. Connect Firebase Authentication to create accounts.";
+
+});
+
+</script>
+
+</body>
+</html>

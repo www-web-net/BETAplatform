@@ -1,0 +1,1287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BetMeta | Football Pools</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#080b09;
+    --surface:#111713;
+    --surface2:#151e18;
+    --green:#a3f53b;
+    --green2:#baff64;
+    --text:#ffffff;
+    --muted:#929d94;
+    --border:#26342a;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+.container{
+    width:min(1180px,90%);
+    margin:auto;
+}
+
+/* NAVIGATION */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(8,11,9,.95);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #1d2920;
+}
+
+.nav-inner{
+    width:min(1280px,92%);
+    margin:auto;
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+}
+
+.logo span{color:var(--green)}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    font-size:12px;
+    color:#aab3ac;
+    transition:.3s;
+}
+
+.nav-links a:hover{color:var(--green)}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.login-btn,.signup-btn{
+    padding:12px 19px;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:800;
+    transition:.3s;
+}
+
+.login-btn{
+    border:1px solid #3a493e;
+    color:white;
+}
+
+.login-btn:hover{border-color:var(--green)}
+
+.signup-btn{
+    background:var(--green);
+    color:#10170c;
+}
+
+.signup-btn:hover{background:var(--green2)}
+
+.menu-btn{
+    display:none;
+    background:none;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:9px 12px;
+}
+
+/* HERO */
+
+.hero{
+    padding:105px 0 90px;
+    background:
+    radial-gradient(ellipse at 75% 35%,rgba(163,245,59,.10),transparent 38%),
+    linear-gradient(180deg,#0b100c,#080b09);
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:65px;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:9px 13px;
+    border:1px solid #30432d;
+    border-radius:30px;
+    color:var(--green);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:25px;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    background:var(--green);
+    border-radius:50%;
+    box-shadow:0 0 12px var(--green);
+}
+
+.hero h1{
+    font-size:clamp(42px,6vw,72px);
+    line-height:1.05;
+    letter-spacing:-4px;
+    font-weight:900;
+    max-width:650px;
+}
+
+.hero h1 span{color:var(--green)}
+
+.hero-description{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.9;
+    max-width:510px;
+    margin:25px 0 30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:13px;
+    flex-wrap:wrap;
+}
+
+.primary-btn,.secondary-btn{
+    padding:16px 23px;
+    border-radius:9px;
+    font-size:12px;
+    font-weight:900;
+    display:inline-block;
+}
+
+.primary-btn{
+    background:var(--green);
+    color:#10170c;
+}
+
+.secondary-btn{
+    border:1px solid #3b4a3f;
+    color:white;
+}
+
+.hero-note{
+    color:#758078;
+    font-size:10px;
+    margin-top:22px;
+    line-height:1.7;
+}
+
+/* HERO CARD */
+
+.hero-card{
+    background:linear-gradient(145deg,#18251a,#101712);
+    border:1px solid #304532;
+    border-radius:22px;
+    padding:27px;
+    box-shadow:0 30px 100px rgba(0,0,0,.35);
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.card-label{
+    color:#9ca79e;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.live-label{
+    color:var(--green);
+    font-size:9px;
+    font-weight:900;
+}
+
+.pool-number{
+    font-size:55px;
+    font-weight:900;
+    letter-spacing:-3px;
+}
+
+.pool-number span{
+    color:var(--green);
+    font-size:17px;
+    letter-spacing:0;
+}
+
+.card-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:25px 0;
+}
+
+.info-box{
+    background:#0c120e;
+    padding:17px;
+    border:1px solid #26352a;
+    border-radius:12px;
+}
+
+.info-box small{
+    color:var(--muted);
+    font-size:9px;
+    display:block;
+    margin-bottom:10px;
+}
+
+.info-box strong{
+    font-size:21px;
+    font-weight:900;
+}
+
+.green{color:var(--green)}
+
+.card-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:20px;
+    border-top:1px solid #2b392d;
+    font-size:10px;
+    color:#9ba69d;
+}
+
+/* GENERAL SECTIONS */
+
+section{
+    padding:85px 0;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-heading .tag{
+    color:var(--green);
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.section-heading h2{
+    font-size:clamp(28px,4vw,42px);
+    letter-spacing:-1.8px;
+    margin-bottom:13px;
+}
+
+.section-heading p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* POOLS */
+
+.pools-section{background:#0b100c}
+
+.pool-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:13px;
+}
+
+.pool-option{
+    padding:23px 15px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:13px;
+    text-align:center;
+    transition:.3s;
+}
+
+.pool-option:hover{
+    border-color:var(--green);
+    transform:translateY(-4px);
+}
+
+.pool-option h3{
+    font-size:29px;
+    font-weight:900;
+}
+
+.pool-option p{
+    font-size:10px;
+    color:var(--muted);
+    margin:7px 0 15px;
+}
+
+.pool-option button{
+    background:#1c2b1c;
+    border:1px solid #405637;
+    color:var(--green);
+    width:100%;
+    padding:10px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:900;
+}
+
+.pool-option.selected{
+    border-color:var(--green);
+    background:#172318;
+}
+
+/* CALCULATOR */
+
+.calculator{
+    max-width:800px;
+    margin:auto;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:30px;
+}
+
+.calc-top{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.calc-top h3{font-size:17px}
+.calc-top p{color:var(--muted);font-size:11px;margin-top:7px}
+
+.selectors{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.selector label{
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.selector select{
+    width:100%;
+    background:#080d09;
+    color:white;
+    padding:14px;
+    border:1px solid #334236;
+    border-radius:8px;
+    outline:none;
+}
+
+.calc-results{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.result-box{
+    background:#0a100c;
+    border:1px solid #28372b;
+    border-radius:12px;
+    padding:19px;
+}
+
+.result-box small{
+    color:var(--muted);
+    font-size:9px;
+    display:block;
+    margin-bottom:10px;
+}
+
+.result-box strong{
+    font-size:21px;
+    font-weight:900;
+}
+
+.calc-footnote{
+    color:#89958c;
+    font-size:10px;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+/* WHEEL */
+
+.wheel-section{
+    background:radial-gradient(ellipse at center,rgba(163,245,59,.06),transparent 55%);
+}
+
+.wheel-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:55px;
+    align-items:center;
+}
+
+.wheel-text h2{
+    font-size:38px;
+    letter-spacing:-2px;
+    margin-bottom:18px;
+}
+
+.wheel-text h2 span{color:var(--green)}
+
+.wheel-text p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+
+.wheel-area{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.wheel{
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    border:9px solid #263c25;
+    background:conic-gradient(
+        #a3f53b 0deg 40deg,
+        #142019 40deg 80deg,
+        #a3f53b 80deg 120deg,
+        #142019 120deg 160deg,
+        #a3f53b 160deg 200deg,
+        #142019 200deg 240deg,
+        #a3f53b 240deg 280deg,
+        #142019 280deg 320deg,
+        #a3f53b 320deg 360deg
+    );
+    position:relative;
+    transition:transform 4s cubic-bezier(.15,.8,.2,1);
+    box-shadow:0 0 50px rgba(163,245,59,.12);
+}
+
+.wheel::after{
+    content:"BETMETA";
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#080d09;
+    border:5px solid #a3f53b;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    font-weight:900;
+    color:var(--green);
+}
+
+.wheel-pointer{
+    width:0;
+    height:0;
+    border-left:13px solid transparent;
+    border-right:13px solid transparent;
+    border-top:25px solid white;
+    margin-bottom:-7px;
+    z-index:2;
+}
+
+.spin-btn{
+    margin-top:25px;
+    background:var(--green);
+    color:#10170c;
+    border:0;
+    border-radius:9px;
+    padding:15px 30px;
+    font-size:11px;
+    font-weight:900;
+}
+
+.spin-result{
+    color:var(--green);
+    font-size:13px;
+    font-weight:800;
+    margin-top:15px;
+    min-height:20px;
+    text-align:center;
+}
+
+/* HOW IT WORKS */
+
+.steps-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.step-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:25px;
+}
+
+.step-number{
+    color:var(--green);
+    font-size:12px;
+    font-weight:900;
+    margin-bottom:25px;
+}
+
+.step-card h3{
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.step-card p{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.9;
+}
+
+/* RULES */
+
+.rules{
+    background:#0c120e;
+}
+
+.rules-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.rule{
+    padding:20px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:12px;
+}
+
+.rule h3{
+    font-size:13px;
+    margin-bottom:10px;
+    color:var(--green);
+}
+
+.rule p{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
+}
+
+/* CTA */
+
+.cta{
+    text-align:center;
+    padding:85px 20px;
+    background:radial-gradient(ellipse at center,rgba(163,245,59,.10),transparent 65%);
+}
+
+.cta h2{
+    font-size:clamp(30px,5vw,48px);
+    letter-spacing:-2px;
+    margin-bottom:15px;
+}
+
+.cta p{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:28px;
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid #202a22;
+    padding:35px 0;
+}
+
+.footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-inner p{
+    color:#78847b;
+    font-size:10px;
+    line-height:1.8;
+}
+
+.footer-links{
+    display:flex;
+    gap:20px;
+}
+
+.footer-links a{
+    font-size:10px;
+    color:#9da79f;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translate(-50%,100px);
+    opacity:0;
+    background:#172319;
+    border:1px solid var(--green);
+    color:white;
+    padding:14px 20px;
+    border-radius:9px;
+    font-size:12px;
+    z-index:200;
+    transition:.4s;
+    text-align:center;
+}
+
+.toast.show{
+    transform:translate(-50%,0);
+    opacity:1;
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+    .hero-grid,.wheel-content{grid-template-columns:1fr}
+    .hero-card{max-width:550px}
+    .pool-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:600px){
+    .nav-inner{
+        min-height:70px;
+        width:94%;
+        gap:10px;
+    }
+
+    .logo{font-size:22px}
+
+    .nav-links{display:none}
+
+    .nav-actions{gap:7px}
+
+    .login-btn,.signup-btn{
+        padding:10px 11px;
+        font-size:10px;
+    }
+
+    .hero{padding:75px 0 65px}
+    .hero h1{letter-spacing:-2.5px}
+    section{padding:65px 0}
+    .pool-grid{grid-template-columns:repeat(2,1fr)}
+    .steps-grid{grid-template-columns:1fr}
+    .rules-grid{grid-template-columns:1fr}
+    .calc-results{grid-template-columns:1fr}
+    .selectors{grid-template-columns:1fr}
+    .calculator{padding:20px}
+    .wheel{width:230px;height:230px}
+    .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="nav-inner">
+
+        <a href="index.html" class="logo">BET<span>META</span></a>
+
+        <nav class="nav-links">
+            <a href="#pools">Pools</a>
+            <a href="#calculator">Prize Calculator</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#rules">Rules</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="signup.html" class="signup-btn">Sign Up</a>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div>
+            <div class="eyebrow">
+                <span class="dot"></span>
+                WELCOME TO BETMETA
+            </div>
+
+            <h1>
+                Football pools.<br>
+                <span>One big experience.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover football prediction pools, choose your preferred
+                pool size and explore Weekend and Midweek sessions on BetMeta.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="signup.html" class="primary-btn">CREATE ACCOUNT →</a>
+                <a href="#pools" class="secondary-btn">EXPLORE POOLS</a>
+            </div>
+
+            <p class="hero-note">
+                Explore the platform, review pool information and understand
+                the rules before participating.
+            </p>
+        </div>
+
+        <div class="hero-card">
+
+            <div class="card-top">
+                <span class="card-label">FEATURED POOL</span>
+                <span class="live-label">● SAMPLE PREVIEW</span>
+            </div>
+
+            <div class="card-label">POOL CAPACITY</div>
+            <div class="pool-number">20 <span>PLAYERS</span></div>
+
+            <div class="card-info">
+
+                <div class="info-box">
+                    <small>ENTRY FEE</small>
+                    <strong>₦1,000</strong>
+                </div>
+
+                <div class="info-box">
+                    <small>GROSS POOL</small>
+                    <strong class="green">₦20,000</strong>
+                </div>
+
+                <div class="info-box">
+                    <small>PRIZE ALLOCATION</small>
+                    <strong>₦18,000</strong>
+                </div>
+
+                <div class="info-box">
+                    <small>COMPANY SHARE</small>
+                    <strong>₦2,000</strong>
+                </div>
+
+            </div>
+
+            <div class="card-bottom">
+                <span>9 equal winners in this example</span>
+                <span class="green">₦2,000 EACH</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- POOL SIZES -->
+<section class="pools-section" id="pools">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="tag">CHOOSE YOUR POOL</div>
+            <h2>Explore Pool Sizes</h2>
+            <p>Explore the available pool capacities on BetMeta.</p>
+        </div>
+
+        <div class="pool-grid">
+
+            <div class="pool-option selected">
+                <h3>20</h3>
+                <p>Players per pool</p>
+                <button onclick="selectPool(20)">SELECT POOL</button>
+            </div>
+
+            <div class="pool-option">
+                <h3>30</h3>
+                <p>Players per pool</p>
+                <button onclick="selectPool(30)">SELECT POOL</button>
+            </div>
+
+            <div class="pool-option">
+                <h3>40</h3>
+                <p>Players per pool</p>
+                <button onclick="selectPool(40)">SELECT POOL</button>
+            </div>
+
+            <div class="pool-option">
+                <h3>50</h3>
+                <p>Players per pool</p>
+                <button onclick="selectPool(50)">SELECT POOL</button>
+            </div>
+
+            <div class="pool-option">
+                <h3>60</h3>
+                <p>Players per pool</p>
+                <button onclick="selectPool(60)">SELECT POOL</button>
+            </div>
+
+            <div class="pool-option">
+                <h3>70</h3>
+                <p>Players per pool</p>
+                <button onclick="selectPool(70)">SELECT POOL</button>
+            </div>
+
+            <div class="pool-option">
+                <h3>80</h3>
+                <p>Players per pool</p>
+                <button onclick="selectPool(80)">SELECT POOL</button>
+            </div>
+
+            <div class="pool-option">
+                <h3>90</h3>
+                <p>Players per pool</p>
+                <button onclick="selectPool(90)">SELECT POOL</button>
+            </div>
+
+            <div class="pool-option">
+                <h3>100</h3>
+                <p>Players per pool</p>
+                <button onclick="selectPool(100)">SELECT POOL</button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PRIZE CALCULATOR -->
+<section id="calculator">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="tag">POOL BREAKDOWN</div>
+            <h2>Prize Pool Calculator</h2>
+            <p>Explore how the pool allocation works using the sample entry fee.</p>
+        </div>
+
+        <div class="calculator">
+
+            <div class="calc-top">
+                <div>
+                    <h3>Calculate Pool Distribution</h3>
+                    <p>Entry fee: ₦1,000 per player</p>
+                </div>
+                <span class="green">90% / 10%</span>
+            </div>
+
+            <div class="selectors">
+
+                <div class="selector">
+                    <label>Pool Size</label>
+                    <select id="poolSize" onchange="calculatePool()">
+                        <option value="20">20 Players</option>
+                        <option value="30">30 Players</option>
+                        <option value="40">40 Players</option>
+                        <option value="50">50 Players</option>
+                        <option value="60">60 Players</option>
+                        <option value="70">70 Players</option>
+                        <option value="80">80 Players</option>
+                        <option value="90">90 Players</option>
+                        <option value="100">100 Players</option>
+                    </select>
+                </div>
+
+                <div class="selector">
+                    <label>Session</label>
+                    <select id="session">
+                        <option>Weekend</option>
+                        <option>Midweek</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="calc-results">
+
+                <div class="result-box">
+                    <small>GROSS POOL</small>
+                    <strong id="gross">₦20,000</strong>
+                </div>
+
+                <div class="result-box">
+                    <small>PRIZE ALLOCATION (90%)</small>
+                    <strong class="green" id="prize">₦18,000</strong>
+                </div>
+
+                <div class="result-box">
+                    <small>COMPANY SHARE (10%)</small>
+                    <strong id="company">₦2,000</strong>
+                </div>
+
+            </div>
+
+            <p class="calc-footnote" id="winnerNote">
+                For the 20-player example, nine winners share the ₦18,000
+                prize allocation equally, receiving ₦2,000 each.
+                Winner counts for other pool sizes are yet to be confirmed.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- WHEEL -->
+<section class="wheel-section">
+
+    <div class="container wheel-content">
+
+        <div class="wheel-text">
+
+            <div class="tag green">DISCOVER BETMETA</div>
+
+            <h2>Spin and discover your <span>pool size.</span></h2>
+
+            <p>
+                Try the BetMeta discovery wheel to randomly select a pool
+                size to explore. The wheel is an entertainment feature only.
+                It does not select winners or determine match results.
+            </p>
+
+        </div>
+
+        <div class="wheel-area">
+
+            <div class="wheel-pointer"></div>
+            <div class="wheel" id="wheel"></div>
+
+            <button class="spin-btn" id="spinBtn" onclick="spinWheel()">
+                SPIN THE WHEEL
+            </button>
+
+            <div class="spin-result" id="spinResult"></div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="tag">GETTING STARTED</div>
+            <h2>How BetMeta Works</h2>
+            <p>Understand the basic platform experience.</p>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <div class="step-number">01 / ACCOUNT</div>
+                <h3>Create Your Account</h3>
+                <p>
+                    Register with your details to create your BetMeta account.
+                    Existing users can log in.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02 / POOL</div>
+                <h3>Explore Available Pools</h3>
+                <p>
+                    Review pool sizes, session information, entry requirements
+                    and published rules.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03 / RESULTS</div>
+                <h3>Follow Pool Results</h3>
+                <p>
+                    Review published match outcomes and pool results through
+                    the platform when available.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- RULES -->
+<section class="rules" id="rules">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="tag">TRANSPARENCY</div>
+            <h2>Platform Information</h2>
+            <p>Important information about the BetMeta pool model.</p>
+        </div>
+
+        <div class="rules-grid">
+
+            <div class="rule">
+                <h3>01. Pool Entry</h3>
+                <p>
+                    The displayed model uses a sample entry fee of ₦1,000
+                    per player. Actual participation terms must be published
+                    before any pool opens.
+                </p>
+            </div>
+
+            <div class="rule">
+                <h3>02. Pool Allocation</h3>
+                <p>
+                    The illustrative model allocates 90% of the gross pool
+                    to prizes and 10% as the company share.
+                </p>
+            </div>
+
+            <div class="rule">
+                <h3>03. Winner Distribution</h3>
+                <p>
+                    The confirmed example for a 20-player pool has nine
+                    equal winners. Other pool sizes require published
+                    winner and payout rules.
+                </p>
+            </div>
+
+            <div class="rule">
+                <h3>04. Pool Completion</h3>
+                <p>
+                    Pool completion, cancellation, refunds and any
+                    carry-forward arrangements must be clearly disclosed
+                    and handled according to applicable rules.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+
+    <div class="container">
+
+        <h2>Welcome to <span class="green">BetMeta.</span></h2>
+
+        <p>
+            Create your account and explore the platform.
+        </p>
+
+        <a href="signup.html" class="primary-btn">
+            CREATE YOUR ACCOUNT →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container footer-inner">
+
+        <div>
+            <a href="#" class="logo">BET<span>META</span></a>
+            <p style="margin-top:10px">
+                Football pools and prediction experiences.
+                <br>
+                © 2026 BetMeta. All rights reserved.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#pools">Pools</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#rules">Rules</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+
+    </div>
+
+</footer>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+const entryFee = 1000;
+
+function formatMoney(amount){
+    return "₦" + amount.toLocaleString("en-NG");
+}
+
+function calculatePool(){
+
+    const players = Number(document.getElementById("poolSize").value);
+
+    const gross = players * entryFee;
+    const prize = gross * 0.90;
+    const company = gross * 0.10;
+
+    document.getElementById("gross").textContent = formatMoney(gross);
+    document.getElementById("prize").textContent = formatMoney(prize);
+    document.getElementById("company").textContent = formatMoney(company);
+
+    const note = document.getElementById("winnerNote");
+
+    if(players === 20){
+        note.textContent =
+        "For the 20-player example, nine winners share the ₦18,000 prize allocation equally, receiving ₦2,000 each.";
+    }else{
+        note.textContent =
+        "The prize allocation is " + formatMoney(prize) +
+        ". The winner count and individual payout for this pool size have not yet been confirmed.";
+    }
+}
+
+function selectPool(size){
+
+    document.getElementById("poolSize").value = size;
+
+    calculatePool();
+
+    document.querySelectorAll(".pool-option").forEach(card=>{
+        card.classList.remove("selected");
+    });
+
+    const selected = [...document.querySelectorAll(".pool-option")]
+        .find(card=>Number(card.querySelector("h3").textContent)===size);
+
+    if(selected) selected.classList.add("selected");
+
+    document.getElementById("calculator").scrollIntoView({
+        behavior:"smooth"
+    });
+
+    showToast(size + " player pool selected");
+}
+
+function showToast(message){
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+        toast.classList.remove("show");
+    },2800);
+}
+
+
+/* POOL DISCOVERY WHEEL */
+
+let spinning = false;
+let rotation = 0;
+
+function spinWheel(){
+
+    if(spinning) return;
+
+    spinning = true;
+
+    const wheel = document.getElementById("wheel");
+    const button = document.getElementById("spinBtn");
+    const result = document.getElementById("spinResult");
+
+    const pools = [20,30,40,50,60,70,80,90,100];
+
+    const selected = pools[Math.floor(Math.random()*pools.length)];
+
+    rotation += 1800 + Math.floor(Math.random()*360);
+
+    wheel.style.transform = "rotate("+rotation+"deg)";
+
+    button.disabled = true;
+    button.textContent = "SPINNING...";
+
+    result.textContent = "Discovering a pool size...";
+
+    setTimeout(()=>{
+
+        result.textContent =
+        "DISCOVERY: " + selected + " PLAYER POOL";
+
+        button.disabled = false;
+        button.textContent = "SPIN AGAIN";
+
+        spinning = false;
+
+        showToast("You discovered the " + selected + " player pool!");
+
+    },4100);
+}
+
+calculatePool();
+</script>
+
+</body>
+</html>
